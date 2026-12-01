@@ -1,0 +1,66 @@
+/* =========================================
+   BASE — estilo comum às duas páginas
+   ========================================= */
+
+:root {
+    --laranja: #e8962e;
+    --laranja-escuro: #d6841c;
+    --azul: #1f3d6e;
+    --verde: #4cbf3a;
+    --vermelho: #e04f4f;
+    --vidro: rgb(255 255 255 / 0.62);
+    --vidro-claro: rgb(255 255 255 / 0.15);
+    --sombra-texto: 0 2px 4px rgb(0 0 0 / 0.35);
+    --sombra: 0 10px 30px rgb(0 0 0 / 0.25);
+    --raio: 14px;
+    --raio-grande: 26px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+    min-height: 100vh;
+    font-family: "Arial Black", Arial, sans-serif;
+    color: #fff;
+    text-shadow: var(--sombra-texto);
+    background:
+        linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.08)),
+        url("../img/hotel.png") center / cover fixed,
+        linear-gradient(135deg, #2c5a3a, var(--azul));
+}
+
+input, select { font: inherit; text-shadow: none; }
+
+/* Cartão de vidro (usado em todos os blocos) */
+.cartao {
+    background: var(--vidro);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra);
+    padding: clamp(18px, 4vw, 32px);
+}
+
+/* Logo TREINA+ */
+.logo { font-size: clamp(1.4rem, 5vw, 2.2rem); letter-spacing: 1px; }
+.logo span { color: var(--laranja); }
+
+/* Botão laranja */
+.botao {
+    font: inherit;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: #fff;
+    text-shadow: var(--sombra-texto);
+    background: var(--laranja);
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.2);
+    transition: background 0.15s, transform 0.1s;
+}
+.botao:hover:not(:disabled) { background: var(--laranja-escuro); }
+.botao:active:not(:disabled) { transform: scale(0.98); }
+.botao:disabled { opacity: 0.6; cursor: not-allowed; }

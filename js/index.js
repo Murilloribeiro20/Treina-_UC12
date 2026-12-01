@@ -1,54 +1,67 @@
+/* =========================================
+   LOGIN — valida telefone ou CPF
+   ========================================= */
+
 const form = document.getElementById("form-login");
-const input = document.getElementById("documento");
+const campo = document.getElementById("documento");
 const erro = document.getElementById("erro");
-const botao = form.querySelector(".botao");
 
-const digitos = (v) => v.replace(/\D/g, "");
+// Deixa só os números do texto
+function soNumeros(texto) {
+  return texto.replace(/\D/g, "");
+}
 
-const cpfValido = (cpf) => {
+// Confere os dois dígitos verificadores do CPF
+function cpfValido(cpf) {
   if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
-  for (let t = 9; t < 11; t++) {
+
+  for (let tamanho = 9; tamanho < 11; tamanho++) {
     let soma = 0;
-    for (let i = 0; i < t; i++) soma += +cpf[i] * (t + 1 - i);
-    if ((((soma * 10) % 11) % 10) !== +cpf[t]) return false;
+    for (let i = 0; i < tamanho; i++) {
+      soma += cpf[i] * (tamanho + 1 - i);
+    }
+    const digito = ((soma * 10) % 11) % 10;
+    if (digito !== Number(cpf[tamanho])) return false;
   }
   return true;
-};
+}
 
-const telefoneValido = (tel) => /^[1-9]{2}9?\d{8}$/.test(tel);
+// DDD + 8 ou 9 dígitos
+function telefoneValido(tel) {
+  return /^[1-9]{2}9?\d{8}$/.test(tel);
+}
 
-const formatar = (d) =>
-  d.length === 11 && cpfValido(d)
-    ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4")
-    : d.length > 6
-    ? `(${d.slice(0, 2)}) ${d.slice(2, 2 + (d.length === 11 ? 5 : 4))}-${d.slice(2 + (d.length === 11 ? 5 : 4))}`
-    : d.length > 2
-    ? `(${d.slice(0, 2)}) ${d.slice(2)}`
-    : d;
+// Coloca pontos, traço e parênteses enquanto a pessoa digita
+function formatar(n) {
+  if (cpfValido(n)) return n.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
 
-const setErro = (msg) => ((erro.textContent = msg), (erro.hidden = !msg));
-
-input.oninput = () => {
-  setErro("");
-  input.value = formatar(digitos(input.value).slice(0, 11));
-};
-
-form.onsubmit = async (e) => {
-  e.preventDefault();
-  const valor = digitos(input.value);
-  if (!valor) return setErro("Informe seu telefone ou CPF.");
-  if (!cpfValido(valor) && !telefoneValido(valor))
-    return setErro("Telefone ou CPF inválido.");
-
-  botao.disabled = true;
-  botao.textContent = "Entrando...";
-
-  try {
-    // TODO: substituir por fetch real
-  } catch {
-    setErro("Não foi possível entrar. Tente novamente.");
-  } finally {
-    botao.disabled = false;
-    botao.textContent = "Entrar no turno";
+  if (n.length > 6) {
+    const fimDoMeio = n.length === 11 ? 7 : 6;
+    return `(${n.slice(0, 2)}) ${n.slice(2, fimDoMeio)}-${n.slice(fimDoMeio)}`;
   }
-};
+  if (n.length > 2) return `(${n.slice(0, 2)}) ${n.slice(2)}`;
+  return n;
+}
+
+function mostrarErro(mensagem) {
+  erro.textContent = mensagem;
+  erro.hidden = !mensagem;
+}
+
+campo.addEventListener("input", () => {
+  mostrarErro("");
+  campo.value = formatar(soNumeros(campo.value).slice(0, 11));
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const numero = soNumeros(campo.value);
+
+  if (!cpfValido(numero) && !telefoneValido(numero)) {
+    mostrarErro("Telefone ou CPF inválido.");
+    return;
+  }
+
+  // Aqui entraria a verificação no servidor.
+  window.location.href = "index2.html";
+});

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor | TREINA+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <header class="barra-topo">
+        <img src="img/logo-senac.png" alt="Senac">
+        <strong class="marca">TREINA<span>+</span> Gestão</strong>
+        <a href="#" id="sair">Sair</a>
+    </header>
+
+    <main class="painel">
+        <section class="bloco">
+            <h2>Autorizar colaborador</h2>
+            <form id="form" class="grade">
+                <input id="nome" placeholder="Nome completo" required>
+                <input id="cpf" inputmode="numeric" placeholder="CPF" required>
+                <input id="hotel" placeholder="Hotel / Resort" required>
+                <select id="setor">
+                    <option>Salão</option><option>Cozinha</option><option>Bar</option>
+                    <option>Recepção</option><option>Governança</option><option>Guia de turismo</option>
+                </select>
+                <button class="btn" type="submit">Adicionar</button>
+            </form>
+            <p class="erro" id="erro" role="alert"></p>
+        </section>
+
+        <section class="bloco">
+            <h2>Colaboradores <small id="total"></small></h2>
+            <input id="busca" class="busca" placeholder="Buscar por nome, hotel ou setor">
+            <div class="rolagem">
+                <table>
+                    <thead><tr><th>Nome</th><th>CPF</th><th>Hotel</th><th>Setor</th><th>Status</th><th></th></tr></thead>
+                    <tbody id="lista"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/gestor.js"></script>
+</body>
+
+</html>
